@@ -1,0 +1,117 @@
+Get Started
+‘’Excellence By Choice’’
+JGUNIVERSITY
+About
+UNIVERSITY
+• JG University is focused on 
+enhancing campus connectivity 
+and student experience
+• A centralized system to manage 
+communication, events, and 
+resources
+• Helps students and faculty stay 
+connected and informed
+• Accessible through modern 
+digital solutions
+• Academic information is scattered across platforms 
+like WhatsApp, email, and notice boards
+• Students miss important announcements, deadlines, 
+and exam updates
+• No centralized system for accessing all academic 
+information
+• Difficulty in accessing study materials like notes, 
+PPTs, and resources
+• Confusion regarding assignments and submission 
+deadlines
+• Communication gap between students and faculty
+• Timetable changes and schedules are not clearly 
+communicated
+• Academic events are poorly organized and not 
+properly informed
+Problem Statement
+• Provides academic announcements like exam notices, 
+deadlines, and timetable updates
+• Enables easy sharing of study materials (notes, PDFs, PPTs)
+• Helps manage assignments with clear instructions and 
+deadlines
+• Offers access to class and exam timetables in one place
+• Improves communication between students and faculty
+• Shares information about academic events like workshops 
+and seminars
+• Allows students to check results and performance updates
+• Creates a centralized system for all academic information
+Academic Solutions
+User Persona
+• Students
+• Faculty
+• Admin
+Target Users:
+Design Descision:
+User Research
+• Missing important 
+announcements
+• Scattered academic 
+information
+• Difficulty accessing study 
+materials
+• Communication gap between 
+students and faculty
+User Needs:
+• Centralized campus platform
+• Study materials and timetable 
+updates 
+• Event Information 
+• Communication system
+• Assignment and attendance
+• Simple and user-friendly
+User Problems:
+• Dashboard 
+• Academic sections
+• Simple navigation 
+• Event Section 
+• TimeTable and attendance 
+section 
+• Fees history
+Profile Page - User information 
+and settings
+Login Page - Username,Password
+Login Button
+Dashboard - Announcements,
+Events and updates 
+Wireframes
+• We created an interactive prototype of the JG Campus Connect 
+website.
+• The prototype demonstrates the overall working and navigation of 
+the system.
+• Users can navigate through different pages like Login, Dashboard, 
+Academic, Events, Chat, and Profile.
+• The dashboard shows announcements, events, and important updates 
+in one place.
+• The academic section contains study materials, assignments, and 
+timetable information.
+• The events section shows upcoming campus events and activities.
+• The chat section allows communication between students and faculty.
+• The profile section allows users to manage their personal 
+information.
+• The prototype shows the user flow and interface before actual 
+development.
+• It helps in testing the design, navigation, and user experience of the 
+system.
+Prototype
+• JG Campus Connect is a centralized campus platform for 
+students, faculty, and administration
+• It solves the problem of scattered academic and campus 
+information
+• The system provides academic information, announcements, 
+events, and communication in one place
+• The UI/UX design focuses on simple, clean, and user-friendly 
+interface
+• Wireframes and prototype were created to design and test 
+the system
+• The platform improves communication, organization, and 
+information management in the campus
+• It saves time and improves efficiency for students and faculty
+• Overall, JG Campus Connect improves campus connectivity 
+and user experience
+Conclusion
+THANK YOU
