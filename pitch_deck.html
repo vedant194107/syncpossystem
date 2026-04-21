@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RestoPOS – Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#111;color:#fff;overflow:hidden;}
+
+  /* ── Slide Container ── */
+  .deck{width:100vw;height:100vh;position:relative;}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    padding:60px 80px;
+    opacity:0;pointer-events:none;
+    transition:opacity .5s ease;
+  }
+  .slide.active{opacity:1;pointer-events:all;}
+
+  /* ── Backgrounds ── */
+  .bg-cover{background:linear-gradient(135deg,#00b894 0%,#006652 50%,#0a0a1a 100%);}
+  .bg-dark {background:linear-gradient(160deg,#141428 0%,#1a1a3e 100%);}
+  .bg-mid  {background:linear-gradient(160deg,#0d2137 0%,#1a3a50 100%);}
+  .bg-accent{background:linear-gradient(135deg,#00b894 0%,#0984e3 100%);}
+
+  /* ── Typography ── */
+  .slide-label{font-size:11px;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,.5);margin-bottom:10px;}
+  h1{font-size:52px;font-weight:800;line-height:1.1;margin-bottom:16px;}
+  h2{font-size:36px;font-weight:700;margin-bottom:18px;}
+  h3{font-size:22px;font-weight:600;margin-bottom:12px;color:#00d2a8;}
+  p,li{font-size:15px;line-height:1.7;color:rgba(255,255,255,.85);}
+  .tagline{font-size:22px;font-style:italic;color:#00d2a8;margin-bottom:24px;}
+  .highlight{color:#00d2a8;font-weight:700;}
+  .muted{color:rgba(255,255,255,.45);font-size:13px;}
+  ul{list-style:none;padding:0;}
+  ul li::before{content:'▸ ';color:#00d2a8;}
+
+  /* ── Layout helpers ── */
+  .row{display:flex;gap:30px;width:100%;align-items:flex-start;}
+  .col{flex:1;}
+  .center{text-align:center;}
+
+  /* ── Cards ── */
+  .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px 26px;margin-bottom:14px;}
+  .stat-card{background:rgba(0,184,148,.15);border:1px solid rgba(0,184,148,.3);border-radius:12px;padding:18px 22px;text-align:center;}
+  .stat-card .big{font-size:32px;font-weight:800;color:#00d2a8;}
+
+  /* ── Table ── */
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{background:rgba(0,184,148,.3);color:#fff;padding:10px 14px;text-align:left;font-weight:600;}
+  td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08);}
+  td:first-child{font-weight:600;color:#fff;}
+  tr:nth-child(even) td{background:rgba(255,255,255,.03);}
+  .check{color:#00d2a8;}
+  .cross{color:#d63031;}
+
+  /* ── Flow diagram ── */
+  .flow{display:flex;align-items:center;gap:0;margin:20px 0;}
+  .flow-step{background:rgba(0,184,148,.2);border:1px solid #00b894;border-radius:10px;padding:12px 18px;font-size:13px;font-weight:600;text-align:center;white-space:nowrap;}
+  .flow-arrow{color:#00d2a8;font-size:22px;padding:0 8px;}
+
+  /* ── Logo Icon ── */
+  .logo-icon{width:90px;height:90px;background:linear-gradient(135deg,#00b894,#006652);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 24px;}
+
+  /* ── Badge ── */
+  .badge{background:rgba(0,184,148,.2);border:1px solid #00b894;color:#00d2a8;border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;display:inline-block;margin:4px;}
+
+  /* ── Navigation ── */
+  .nav{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:100;}
+  .nav button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:10px 24px;border-radius:30px;font-size:13px;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .2s;}
+  .nav button:hover{background:#00b894;border-color:#00b894;}
+  .slide-counter{position:fixed;top:22px;right:30px;font-size:12px;color:rgba(255,255,255,.4);z-index:100;}
+
+  /* ── Divider ── */
+  .divider{width:60px;height:3px;background:#00b894;border-radius:2px;margin:16px auto;}
+  .divider.left{margin:16px 0;}
+
+  /* ── print ── */
+  @media print{
+    body{overflow:visible;}
+    .deck{height:auto;}
+    .slide{position:relative;opacity:1;pointer-events:all;page-break-after:always;height:100vh;}
+    .nav,.slide-counter{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- Slide 1: Cover -->
+  <div class="slide bg-cover center active">
+    <div class="logo-icon"><i class="fas fa-cash-register"></i></div>
+    <div class="slide-label">Startup Pitch Deck · 2026</div>
+    <h1>RestoPOS</h1>
+    <p class="tagline">"From QR Scan to Kitchen — Orders in Seconds."</p>
+    <div style="margin-bottom:30px;">
+      <span class="badge"><i class="fas fa-qrcode"></i> QR Ordering</span>
+      <span class="badge"><i class="fas fa-utensils"></i> Kitchen Dashboard</span>
+      <span class="badge"><i class="fab fa-whatsapp"></i> WhatsApp Alerts</span>
+    </div>
+    <div class="card" style="max-width:420px;text-align:left;">
+      <p><strong>Presented by:</strong> Vedant Dayala</p>
+      <p class="muted">B.Tech Computer Science &nbsp;|&nbsp; March 2026</p>
+    </div>
+  </div>
+
+  <!-- Slide 2: Founder -->
+  <div class="slide bg-dark">
+    <div class="slide-label">Slide 2 — Founder</div>
+    <h2>Meet the <span class="highlight">Founder</span></h2>
+    <div class="divider left"></div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="card">
+          <h3><i class="fas fa-user-graduate"></i> Background</h3>
+          <ul>
+            <li>B.Tech Computer Science Student</li>
+            <li>Full-Stack Developer (PHP, MySQL, JS)</li>
+            <li>Self-taught UI/UX & System Architecture</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-tools"></i> Core Skills</h3>
+          <ul>
+            <li>Web Application Development</li>
+            <li>Database Design & Optimization</li>
+            <li>Mobile-First Responsive Design</li>
+            <li>REST API Development</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card" style="border-color:#00d2a8;">
+          <h3><i class="fas fa-lightbulb"></i> Why RestoPOS?</h3>
+          <p style="margin-top:10px;font-style:italic;color:rgba(255,255,255,.75);">"During a visit to a local dhaba, I watched a waiter lose a handwritten order slip. The table waited 45 minutes, got the wrong food, and left unhappy. I thought — there must be a better way. That one moment became RestoPOS."</p>
+          <p style="margin-top:14px;color:#00d2a8;font-weight:600;">— Vedant Dayala, Founder</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Problem -->
+  <div class="slide bg-mid">
+    <div class="slide-label">Slide 3 — The Problem</div>
+    <h2>A Very <span class="highlight">Real Problem</span></h2>
+    <div class="divider left"></div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="card">
+          <h3>📋 What's the problem?</h3>
+          <p>Restaurants rely on manual order-taking — handwritten slips sent to the kitchen, resulting in lost orders, billing errors, and unhappy customers.</p>
+        </div>
+        <div class="card">
+          <h3>👥 Who faces it?</h3>
+          <p>75 lakh+ small restaurants, dhabas, cafés, college canteens, and food courts across India — every single day.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="stat-card" style="margin-bottom:14px;">
+          <div class="big">90%</div>
+          <p>of Indian restaurants still use manual / paper-based ordering systems</p>
+        </div>
+        <div class="stat-card" style="margin-bottom:14px;">
+          <div class="big">₹82k Cr</div>
+          <p>estimated revenue lost annually due to order errors & billing gaps</p>
+        </div>
+        <div class="stat-card">
+          <div class="big">3x</div>
+          <p>more disputes at billing time due to handwritten orders</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Deep Dive -->
+  <div class="slide bg-dark">
+    <div class="slide-label">Slide 4 — Problem Deep Dive</div>
+    <h2>Why Existing <span class="highlight">Solutions Fail</span></h2>
+    <div class="divider left"></div>
+    <table style="margin-top:20px;">
+      <thead><tr><th>Pain Point</th><th>Current Approach</th><th>Real Impact</th></tr></thead>
+      <tbody>
+        <tr><td>Order Communication</td><td>Handwritten slips</td><td>Lost orders, wrong food served</td></tr>
+        <tr><td>Kitchen Coordination</td><td>Shouting / verbal relay</td><td>Delays during peak hours</td></tr>
+        <tr><td>Billing</td><td>Handwritten bill + calculator</td><td>Errors, revenue leakage</td></tr>
+        <tr><td>Customer Data</td><td>None collected</td><td>Zero repeat marketing</td></tr>
+        <tr><td>Existing POS Systems</td><td>Petpooja, Posist</td><td>₹5K–₹20K/month — too expensive</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:20px;border-color:#e17055;background:rgba(214,48,49,.08);">
+      <p><i class="fas fa-exclamation-triangle" style="color:#e17055;"></i> &nbsp;<strong>Result:</strong> Average restaurant loses <span class="highlight">₹8,000–₹25,000/month</span> due to order errors, billing mistakes, and missed repeat customers.</p>
+    </div>
+  </div>
+
+  <!-- Slide 5: Solution -->
+  <div class="slide bg-mid">
+    <div class="slide-label">Slide 5 — Our Solution</div>
+    <h2>Introducing <span class="highlight">RestoPOS</span></h2>
+    <div class="divider left"></div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="card card" style="border-color:#00d2a8;">
+          <h3><i class="fas fa-qrcode"></i> QR Table Ordering</h3>
+          <p>Customers scan QR at table → browse menu → place order — no app download needed</p>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-fire-alt"></i> Live Kitchen Dashboard</h3>
+          <p>Real-time order cards auto-refresh every 30 seconds — kitchen always up to date</p>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-file-invoice"></i> Instant Bill & Reports</h3>
+          <p>One-click thermal bill printing + PDF/Excel reports with date & filter-wise export</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3><i class="fab fa-whatsapp"></i> WhatsApp Confirmation</h3>
+          <p>Auto-sends order summary to customer's WhatsApp the moment order is placed</p>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-chart-bar"></i> Admin Analytics</h3>
+          <p>Revenue, tax, discounts, top items — all in one dashboard with export capabilities</p>
+        </div>
+        <div class="card" style="border-color:#00d2a8;background:rgba(0,184,148,.1);">
+          <h3><i class="fas fa-star"></i> Unique Value Proposition</h3>
+          <p>QR self-ordering + full POS — at <strong style="color:#00d2a8;">zero subscription fee</strong> for small restaurants</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: User Journey -->
+  <div class="slide bg-dark">
+    <div class="slide-label">Slide 6 — User Journey</div>
+    <h2>How it <span class="highlight">Works</span></h2>
+    <div class="divider left"></div>
+    <p style="margin-bottom:22px;">Two parallel journeys — both seamlessly integrated:</p>
+    <div style="margin-bottom:26px;">
+      <p style="margin-bottom:10px;color:#00d2a8;font-weight:600;">📱 Customer Journey</p>
+      <div class="flow">
+        <div class="flow-step">Scan QR<br><small>at table</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Browse<br><small>Menu</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Add to<br><small>Cart</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Enter Name<br><small>+ Phone</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Place<br><small>Order</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">WhatsApp<br><small>Confirmation</small></div>
+      </div>
+    </div>
+    <div>
+      <p style="margin-bottom:10px;color:#0984e3;font-weight:600;">🍳 Kitchen / Staff Journey</p>
+      <div class="flow">
+        <div class="flow-step" style="border-color:#0984e3;background:rgba(9,132,227,.15);">Order<br><small>Received</small></div>
+        <div class="flow-arrow" style="color:#0984e3;">→</div>
+        <div class="flow-step" style="border-color:#0984e3;background:rgba(9,132,227,.15);">Kitchen<br><small>Dashboard</small></div>
+        <div class="flow-arrow" style="color:#0984e3;">→</div>
+        <div class="flow-step" style="border-color:#0984e3;background:rgba(9,132,227,.15);">Status<br><small>Updated</small></div>
+        <div class="flow-arrow" style="color:#0984e3;">→</div>
+        <div class="flow-step" style="border-color:#0984e3;background:rgba(9,132,227,.15);">Food<br><small>Ready</small></div>
+        <div class="flow-arrow" style="color:#0984e3;">→</div>
+        <div class="flow-step" style="border-color:#0984e3;background:rgba(9,132,227,.15);">Settle &<br><small>Print Bill</small></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px;"><p>⚡ From QR scan to kitchen notification: <strong class="highlight">Under 5 seconds</strong></p></div>
+  </div>
+
+  <!-- Slide 7: Target Market -->
+  <div class="slide bg-mid">
+    <div class="slide-label">Slide 7 — Target Market</div>
+    <h2>Who Are Our <span class="highlight">Customers?</span></h2>
+    <div class="divider left"></div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="card">
+          <h3>👤 Customer Profile</h3>
+          <ul>
+            <li><strong>Who:</strong> Restaurant owners, café managers, food courts</li>
+            <li><strong>Age:</strong> 25–55 years</li>
+            <li><strong>Location:</strong> Tier 1, 2 & 3 cities in India</li>
+            <li><strong>Revenue:</strong> ₹1L–₹10L/month</li>
+            <li><strong>Tech comfort:</strong> Basic smartphone users</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="stat-card" style="margin-bottom:14px;">
+          <div class="big">75L+</div>
+          <p><strong>TAM</strong> — Total Addressable Market<br>All restaurants in India</p>
+        </div>
+        <div class="stat-card" style="margin-bottom:14px;">
+          <div class="big">10L</div>
+          <p><strong>SAM</strong> — Serviceable Market<br>Restaurants seeking to digitize</p>
+        </div>
+        <div class="stat-card">
+          <div class="big">50,000</div>
+          <p><strong>SOM</strong> — Realistic target<br>In first 3 years</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 8: Competitor Analysis -->
+  <div class="slide bg-dark">
+    <div class="slide-label">Slide 8 — Competitor Analysis</div>
+    <h2>Where We <span class="highlight">Stand Out</span></h2>
+    <div class="divider left"></div>
+    <table style="margin-top:20px;">
+      <thead><tr><th>Feature</th><th>RestoPOS</th><th>Petpooja</th><th>Posist</th><th>DotPe</th></tr></thead>
+      <tbody>
+        <tr><td>QR Customer Ordering</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Monthly Cost</td><td class="check">Free / Low</td><td class="cross">₹5K–15K</td><td class="cross">₹10K+</td><td class="cross">% Commission</td></tr>
+        <tr><td>Self-Hosted (data control)</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td>WhatsApp Confirmation</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td>PDF / Excel Reports</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✗</td></tr>
+        <tr><td>No App Download for Customer</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td>Setup Complexity</td><td class="check">Low</td><td>Medium</td><td class="cross">High</td><td>Medium</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Slide 9: Business Model -->
+  <div class="slide bg-mid">
+    <div class="slide-label">Slide 9 — Business Model</div>
+    <h2>How We <span class="highlight">Earn</span></h2>
+    <div class="divider left"></div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="card" style="border-color:#00d2a8;">
+          <h3>🆓 Free Tier</h3>
+          <p>Self-hosted, open-source — build trust with small restaurant owners at zero cost</p>
+        </div>
+        <div class="card">
+          <h3>⭐ Pro Tier — ₹999/month</h3>
+          <ul>
+            <li>Cloud hosting + backups</li>
+            <li>WhatsApp Business API</li>
+            <li>Advanced analytics</li>
+            <li>Priority support</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🔧 One-time Setup Fee — ₹2,999</h3>
+          <p>Installation, configuration & staff training</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>📅 Revenue Timeline</h3>
+          <ul>
+            <li><strong style="color:#00d2a8;">Day 1:</strong> Setup fees from new installations</li>
+            <li><strong style="color:#00d2a8;">Month 3:</strong> Pro subscriptions begin</li>
+            <li><strong style="color:#00d2a8;">Year 2:</strong> Commission on online orders</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:#0984e3;background:rgba(9,132,227,.08);">
+          <h3>🔮 Future Revenue</h3>
+          <ul>
+            <li>1% commission on online food orders</li>
+            <li>Marketplace for restaurant suppliers</li>
+            <li>Analytics-as-a-service for chains</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 10: Traction -->
+  <div class="slide bg-dark">
+    <div class="slide-label">Slide 10 — Traction</div>
+    <h2>What We've <span class="highlight">Built So Far</span></h2>
+    <div class="divider left"></div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="stat-card" style="margin-bottom:14px;">
+          <div class="big">100%</div>
+          <p>MVP Features Completed & Working</p>
+        </div>
+        <div class="stat-card" style="margin-bottom:14px;">
+          <div class="big">15</div>
+          <p>Core modules built (POS, Orders, Reports, QR, etc.)</p>
+        </div>
+        <div class="stat-card">
+          <div class="big">Live</div>
+          <p>System running on Cloudflare Tunnel — accessible globally</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>✅ Features Live</h3>
+          <ul>
+            <li>QR Customer Self-Ordering</li>
+            <li>Live Kitchen Dashboard</li>
+            <li>WhatsApp Order Confirmation</li>
+            <li>PDF & Excel Report Export</li>
+            <li>Admin Analytics Dashboard</li>
+            <li>Multi-table &amp; Multi-staff Support</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:#00d2a8;">
+          <h3>💬 Pilot Feedback</h3>
+          <p style="font-style:italic;">"Saves 30–40 minutes per shift. Orders are accurate for the first time in years."</p>
+          <p class="muted">— From pilot testing at a local restaurant</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 11: Financial Projection -->
+  <div class="slide bg-mid">
+    <div class="slide-label">Slide 11 — Financials</div>
+    <h2>3-Year <span class="highlight">Projection</span></h2>
+    <div class="divider left"></div>
+    <table style="margin-top:20px;">
+      <thead><tr><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead>
+      <tbody>
+        <tr><td>Restaurants / Users</td><td>100</td><td>500</td><td>2,000</td></tr>
+        <tr><td>Revenue</td><td class="check">₹3.6 Lakhs</td><td class="check">₹25 Lakhs</td><td class="check">₹1.2 Crore</td></tr>
+        <tr><td>Expenses</td><td>₹2 Lakhs</td><td>₹8 Lakhs</td><td>₹30 Lakhs</td></tr>
+        <tr><td>Net Profit / Loss</td><td class="check">+₹1.6L</td><td class="check">+₹17L</td><td class="check">+₹90L</td></tr>
+      </tbody>
+    </table>
+    <div class="row" style="margin-top:20px;gap:14px;">
+      <div class="col card center">
+        <div class="muted">Year 1 revenue = 100 restaurants × ₹999/mo × 12 + setup fees</div>
+      </div>
+    </div>
+    <!-- Simple bar chart -->
+    <div style="display:flex;align-items:flex-end;gap:30px;margin-top:24px;height:80px;padding:0 60px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div style="width:60px;height:20px;background:#00b894;border-radius:4px 4px 0 0;"></div>
+        <span class="muted">Y1</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div style="width:60px;height:45px;background:#00b894;border-radius:4px 4px 0 0;"></div>
+        <span class="muted">Y2</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div style="width:60px;height:80px;background:#00b894;border-radius:4px 4px 0 0;"></div>
+        <span class="muted">Y3</span>
+      </div>
+      <div style="margin-left:20px;align-self:center;">
+        <p class="muted">📊 Net Profit Growth</p>
+        <p style="font-size:22px;font-weight:800;color:#00d2a8;">56x in 3 years</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 12: Growth Strategy -->
+  <div class="slide bg-dark">
+    <div class="slide-label">Slide 12 — Growth Strategy</div>
+    <h2>Next <span class="highlight">3 Years</span></h2>
+    <div class="divider left"></div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="card" style="border-color:#00d2a8;">
+          <h3>📅 Year 1 — Launch</h3>
+          <ul>
+            <li>Direct onboarding of local restaurants</li>
+            <li>WhatsApp & Instagram marketing demos</li>
+            <li>YouTube "restaurant digitization" tutorials</li>
+            <li>Target: 100 paying restaurants</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📅 Year 2 — Scale</h3>
+          <ul>
+            <li>Partner with NRAI (restaurant association)</li>
+            <li>Online ordering add-on (Zomato-like page)</li>
+            <li>Android app for kitchen staff</li>
+            <li>Target: 500 restaurants, 5 states</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>📅 Year 3 — Expand</h3>
+          <ul>
+            <li>Multi-branch management for chains</li>
+            <li>iOS app + tablet-optimized POS</li>
+            <li>Expand to 10+ states</li>
+            <li>Analytics-as-a-service for restaurant groups</li>
+            <li>Target: 2,000 restaurants</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:#0984e3;">
+          <h3>📣 Marketing Channels</h3>
+          <ul>
+            <li>Instagram reels — "Before vs After"</li>
+            <li>Google Ads: "restaurant billing software"</li>
+            <li>Referral program: ₹500/restaurant referred</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 13: Product Demo -->
+  <div class="slide bg-mid">
+    <div class="slide-label">Slide 13 — Product Demo</div>
+    <h2>See It In <span class="highlight">Action</span></h2>
+    <div class="divider left"></div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="card">
+          <h3>🖥️ Admin Dashboard</h3>
+          <p>KPI cards: Today's Sales, Active Orders, Settled Orders — with filter & export</p>
+        </div>
+        <div class="card">
+          <h3>🍽️ POS Terminal</h3>
+          <p>Menu grid with categories + live cart panel. Place orders in under 30 seconds</p>
+        </div>
+        <div class="card">
+          <h3>📋 Live Orders</h3>
+          <p>Real-time kitchen cards auto-refresh. Staff update status: Received → Preparing → Ready → Settled</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>📱 Customer QR Menu</h3>
+          <p>Mobile-first design. Customer scans → browses → adds items → places order. Zero friction.</p>
+        </div>
+        <div class="card">
+          <h3>🧾 Customer Bill</h3>
+          <p>Clean, grouped bill view with total. Customer can print their own bill.</p>
+        </div>
+        <div class="card" style="border-color:#00d2a8;">
+          <h3>📊 Reports Page</h3>
+          <p>Filter by date range & order type. Download as <strong>PDF</strong> or <strong>Excel</strong> in one click.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 14: Funding -->
+  <div class="slide bg-dark">
+    <div class="slide-label">Slide 14 — Funding</div>
+    <h2>Investment <span class="highlight">Required</span></h2>
+    <div class="divider left"></div>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <div class="stat-card" style="margin-bottom:22px;">
+          <div class="big">₹10 Lakhs</div>
+          <p>Seed Funding Required</p>
+        </div>
+        <div class="card">
+          <h3>💡 What This Buys</h3>
+          <ul>
+            <li>12 months of runway</li>
+            <li>100+ restaurant onboarding</li>
+            <li>Full production infrastructure</li>
+            <li>Marketing to 3 cities</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <table>
+          <thead><tr><th>Area</th><th>Amount</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>☁️ Cloud Hosting</td><td>₹1.5L</td><td>VPS, domain, SSL</td></tr>
+            <tr><td>💬 WhatsApp API</td><td>₹1L</td><td>Auto-confirmations</td></tr>
+            <tr><td>📣 Marketing</td><td>₹2L</td><td>Ads, demos, videos</td></tr>
+            <tr><td>💻 Development</td><td>₹3L</td><td>Mobile app, features</td></tr>
+            <tr><td>🤝 Operations</td><td>₹2.5L</td><td>Sales, training, support</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 15: Conclusion -->
+  <div class="slide bg-cover center">
+    <div class="logo-icon"><i class="fas fa-rocket"></i></div>
+    <div class="slide-label">Slide 15 — Conclusion</div>
+    <h2 style="font-size:42px;margin-bottom:12px;">Thank <span class="highlight">You!</span></h2>
+    <p class="tagline">"Every great restaurant deserves great technology."</p>
+    <div class="card" style="max-width:500px;text-align:left;margin-bottom:20px;">
+      <h3 style="margin-bottom:10px;">🌟 Our Vision</h3>
+      <p>To be the #1 affordable POS platform for every restaurant in India — from a Mumbai fine-dine to a roadside dhaba in Rajkot.</p>
+    </div>
+    <div class="card" style="max-width:500px;text-align:left;">
+      <h3 style="margin-bottom:10px;">📬 Contact</h3>
+      <p>👤 Vedant Dayala</p>
+      <p>📧 [your email here]</p>
+      <p>📱 [your phone here]</p>
+      <p>🌐 Live Demo: <span class="highlight">Scan Table QR to Try!</span></p>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- Controls -->
+<div class="slide-counter" id="counter">1 / 15</div>
+<div class="nav">
+  <button onclick="changeSlide(-1)"><i class="fas fa-arrow-left"></i> Prev</button>
+  <button onclick="window.print()" style="background:rgba(0,184,148,.3);border-color:#00b894;"><i class="fas fa-file-pdf"></i> Print to PDF</button>
+  <button onclick="changeSlide(1)">Next <i class="fas fa-arrow-right"></i></button>
+</div>
+
+<script>
+  let cur = 0;
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+
+  function changeSlide(dir) {
+    slides[cur].classList.remove('active');
+    cur = (cur + dir + slides.length) % slides.length;
+    slides[cur].classList.add('active');
+    counter.textContent = (cur + 1) + ' / ' + slides.length;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+  });
+</script>
+</body>
+</html>
